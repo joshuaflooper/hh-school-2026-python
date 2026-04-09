@@ -67,6 +67,7 @@ class Switchboard:
     @classmethod    
     def is_phone_foreign(cls, number: str) -> bool:
         if number[:2] == LOCAL_PHONE_PREFIX \
-        and len(number) == LOCAL_PHONE_MAIN_PART_LENGTH + len(LOCAL_PHONE_PREFIX):
+            and len(number) == LOCAL_PHONE_MAIN_PART_LENGTH + len(LOCAL_PHONE_PREFIX):
             return False
+        
         return True
