@@ -28,6 +28,13 @@ class Switchboard:
 
     def register_call(self, raw_call: str) -> ActiveCall:
         caller_id, caller_name, caller_phone, receiver_id, receiver_name, receiver_phone = raw_call.split(',')
+
+        if not str.isdigit(caller_id):
+            raise ValueError("Caller id must be int")
+        if not str.isdigit(receiver_id):
+            raise ValueError("Receiver id must be int")
+        caller_id, receiver_id = int(caller_id), int(receiver_id)
+    
         caller = self.register_user(int(caller_id), caller_name, caller_phone)
         receiver = self.register_user(int(receiver_id), receiver_name, receiver_phone)
 
