@@ -1,5 +1,6 @@
 from app.users import User, LocalUser, ForeignUser
 
+
 class UserService:
     def __init__(self) -> None:
         self._registered_users: dict[int, User] = {}
