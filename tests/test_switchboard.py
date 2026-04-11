@@ -72,3 +72,13 @@ def test_register_user_registers_right_type_of_user() -> None:
     assert isinstance(local_user, LocalUser)
     assert isinstance(foreign_user1, ForeignUser)
     assert isinstance(foreign_user2, ForeignUser)
+
+
+def test_register_call_raises_error_if_any_id_is_not_numerical() -> None:
+    switchboard = Switchboard()
+
+    with pytest.raises(ValueError, match="Caller id must be int"):
+        switchboard.register_call("a,Ivan Ivanov,+79990000000,2,John Smith,+15551234567")
+
+    with pytest.raises(ValueError, match="Receiver id must be int"):
+        switchboard.register_call("1,Ivan Ivanov,+79990000000,b,John Smith,+15551234567")
