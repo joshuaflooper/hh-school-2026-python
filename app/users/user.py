@@ -26,6 +26,8 @@ class User(ABC):
             raise ValueError("User phone cannot be empty")
         if self.phone[0] != '+' or not str.isdigit(self.phone[1:]):
             raise ValueError("User phone must start with a plus and contain only digits")
+        
+        
     @classmethod
     @abstractmethod
     def user_type(cls) -> str:
