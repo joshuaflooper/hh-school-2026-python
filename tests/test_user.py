@@ -19,12 +19,10 @@ def test_init_user_with_empty_fullname_raises_error() -> None:
         user = LocalUser(1, "", "+70987654321")
 
 
-def test_init_user_with_fullname_consisting_only_of_one_part_raises_error() -> None:
+def test_init_user_with_fullname_of_invalid_format_raises_error() -> None:
     with pytest.raises(ValueError, match="User fullname must contain only first and last name, each using letters only"):
         user = LocalUser(1, "Ivan", "+70987654321")
 
-
-def test_init_user_with_fullname_using_digits_raises_error() -> None:
     with pytest.raises(ValueError, match="User fullname must contain only first and last name, each using letters only"):
         user = LocalUser(1, "1van Ivanov1337", "+70987654321")
 
@@ -33,3 +31,24 @@ def test_init_user_with_fullname_using_digits_raises_error() -> None:
 
     with pytest.raises(ValueError, match="User fullname must contain only first and last name, each using letters only"):
         user = LocalUser(1, "Ivan Ivanov1337", "+70987654321")
+
+
+def test_init_user_with_non_string_phone_raises_error() -> None:
+    with pytest.raises(TypeError, match="User phone must be str"):
+        user = LocalUser(1, "Ivan Ivanov", 70987654321)
+
+
+def test_init_user_with_empty_phone_raises_error() -> None:
+    with pytest.raises(ValueError, match="User phone cannot be empty"):
+        user = LocalUser(1, "Ivan Ivanov", "")
+
+
+def test_init_user_with_phone_of_invalid_format_raises_error() -> None:
+    with pytest.raises(ValueError, match="User phone must start with a plus and contain only digits"):
+        user = LocalUser(1, "Ivan Ivanov", "70987654321")
+
+    with pytest.raises(ValueError, match="User phone must start with a plus and contain only digits"):
+        user = LocalUser(1, "Ivan Ivanov", "123abc")
+
+    with pytest.raises(ValueError, match="User phone must start with a plus and contain only digits"):
+        user = LocalUser(1, "Ivan Ivanov", "+123abc")
